@@ -6,7 +6,7 @@ export const workCategories = [
   "Webサイト",
   "WordPress",
   "デザイン",
-  "イラスト",
+  // "イラスト",
 ] as const satisfies readonly ["すべて", ...WorkCategory[]];
 
 export type WorkCategoryFilter = (typeof workCategories)[number];
@@ -507,19 +507,19 @@ export const works: Work[] = [
       },
     ],
   },
-  {
-    id: "illustration",
-    slug: "illustration",
-    title: "イラスト",
-    category: "イラスト",
-    type: "illustration",
-    description: "イラスト作品はこちら",
-    // ↓ モック画像ができたら "/works/illustration/thumb.webp" に差し替えてください（今はグレー表示）
-    image: "/works/placeholder.jpg",
-    tech: [],
-    overview: "イラスト作品は別サイトで公開しています。",
-    // ↓ 今はinstagramだが、別サイトができたら URL をさし替えてください（カードがそのサイトへ遷移します）
-    externalUrl: "https://www.instagram.com/mo0_ch1/",
-    gallery: [],
-  },
+  // {
+  //   id: "illustration",
+  //   slug: "illustration",
+  //   title: "イラスト",
+  //   category: "イラスト",
+  //   type: "illustration",
+  //   description: "イラスト作品はこちら",
+  //   // ↓ モック画像ができたら "/works/illustration/thumb.webp" に差し替えてください（今はグレー表示）
+  //   image: "/works/placeholder.jpg",
+  //   tech: [],
+  //   overview: "イラスト作品は別サイトで公開しています。",
+  //   // ↓ 今はinstagramだが、別サイトができたら URL をさし替えてください（カードがそのサイトへ遷移します）
+  //   externalUrl: "https://www.instagram.com/mo0_ch1/",
+  //   gallery: [],
+  // },
 ];
