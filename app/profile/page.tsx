@@ -10,16 +10,17 @@ const career = [
   "医療従事者として医療現場に従事",
   "子供の誕生とプログラミング学習が必修になったことをきっかけにWeb制作を学び始める",
   "本業の傍ら、フリーランスとしてWeb制作を開始",
-  "Webアプリ開発・AI活用の学習と制作を継続",
+  "AIを組み込んだWebアプリ開発や、AIを活用した業務効率化に取り組む",
+  "SNS運用ディレクターとして、Instagramの運用を担当",
 ] as const;
 
 const canDo = [
+  "Webサイト・LP制作",
   "Webアプリ開発",
-  "Webサイト制作",
-  "WordPress構築",
-  "LP制作",
-  "UI設計",
-  "イラスト制作",
+  "UI・UX設計",
+  "イラスト・バナー制作",
+  "AI活用",
+  "SNS運用・ディレクション",
 ] as const;
 
 const skillGroups = [
@@ -64,7 +65,7 @@ const CONTACT_SECTIONS = [
     items: [
       "お名前 / 会社・団体名：",
       "ご連絡先（メール）：",
-      "ご依頼の種類：（Webサイト / Webアプリ / WordPress / LP / デザイン / イラスト / その他）",
+      "ご依頼の種類：（例：Webサイト制作、AI活用のご相談）",
       "ご依頼の目的：（例：集客を増やしたい、業務を効率化したい）",
       "ご依頼の内容：（例：美容室の集客用LPを1ページ作りたい）",
       "ご希望の納期：（例：2026年3月末まで / 相談したい）",
@@ -164,7 +165,7 @@ export default function ProfilePage() {
                   >
                     GitHub →
                   </a>
-                  <a
+                  {/* <a
                     href="https://www.instagram.com/mo0_ch1/"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -176,7 +177,7 @@ export default function ProfilePage() {
                     }}
                   >
                     Instagram →
-                  </a>
+                  </a> */}
                 </div>
               </div>
             </aside>
@@ -316,12 +317,12 @@ export default function ProfilePage() {
                     }}
                   >
                     ボタンを押すと、下記のテンプレートを入力済みの状態でメールが開きます。
-                    <br />
-                    うまく開かない場合は、下記のアドレス宛に内容をコピーしてお送りください。
+                    {/* <br />
+                    うまく開かない場合は、下記のアドレス宛に内容をコピーしてお送りください。 */}
                   </p>
 
                   {/* メールアドレス（mailto が使えない環境でも送れるよう明示） */}
-                  <p
+                  {/* <p
                     className="text-[13px] tracking-[0.06em] mb-4"
                     style={{ fontFamily: "var(--font-jp)" }}
                   >
@@ -337,7 +338,7 @@ export default function ProfilePage() {
                     >
                       {CONTACT_EMAIL}
                     </span>
-                  </p>
+                  </p> */}
                   <div
                     className="flex flex-col gap-5 rounded-2xl p-4 md:p-5"
                     style={{ border: "1px solid var(--color-border)" }}
