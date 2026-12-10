@@ -34,6 +34,34 @@ export type GalleryItem = {
   description?: string;
 };
 
+/** 改善事例の Before / After 表の1行（値は表示用の文字列。単位も含める） */
+export type ImprovementMetric = {
+  label: string;
+  before: string;
+  after: string;
+  /** 例: "参考値"。計測条件が揃っていない行などに付ける */
+  note?: string;
+};
+
+/**
+ * 既存サイトの改善事例（課題 → 分析 → 修正 → 結果）。
+ * 数値は実際の計測レポートと一致させること（計測していない値は載せない）。
+ */
+export type WorkImprovement = {
+  /** 改善した時期（例: "2026年12月"） */
+  period: string;
+  /** 結果の一文。表の上に太字で表示する */
+  summary: string;
+  metrics: ImprovementMetric[];
+  issue: string;
+  analysis: string[];
+  actions: string[];
+  /** 結果と残った課題 */
+  outcome: string[];
+  /** 計測条件の注記 */
+  method: string;
+};
+
 export type Work = {
   id: string;
   slug: string;
@@ -70,5 +98,7 @@ export type Work = {
   solution?: string;
   /** 指示された仕様の外で、自分で判断して加えた工夫（課題作品などで仕様と区別するため） */
   extraEffort?: string;
+  /** 公開後に行った改善事例。ある作品だけ詳細ページに Improvement 欄を表示する */
+  improvement?: WorkImprovement;
   gallery: GalleryItem[];
 };

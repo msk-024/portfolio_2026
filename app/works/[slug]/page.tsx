@@ -5,6 +5,7 @@ import Image from "next/image";
 import GridBackground from "@/components/GridBackground";
 import NavBar from "@/components/NavBar";
 import WorkGallery from "@/components/WorkGallery";
+import WorkImprovement from "@/components/WorkImprovement";
 import { works } from "@/data/works";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -57,7 +58,7 @@ function BodyText({ children }: { children: string }) {
 }
 
 // ── ページ本体 ───────────────────────────────────────────────
-// 全タイプ共通の流れ: Overview → Role → Gallery → Challenge → Solution → (Beyond the Brief) → Tech/Tools → Links
+// 全タイプ共通の流れ: Overview → Role → Gallery → Challenge → Solution → (Beyond the Brief) → (Improvement) → Tech/Tools → Links
 // Gallery の見せ方だけ WorkGallery が work.type に応じて切り替える
 
 export default async function WorkDetailPage({ params }: Props) {
@@ -252,6 +253,14 @@ export default async function WorkDetailPage({ params }: Props) {
             <section className="mb-10 md:mb-12" aria-label="独自の工夫">
               <SectionLabel>Beyond the Brief</SectionLabel>
               <BodyText>{work.extraEffort}</BodyText>
+            </section>
+          )}
+
+          {/* 改善事例（公開後に測って直した作品のみ） */}
+          {work.improvement && (
+            <section className="mb-12 md:mb-16" aria-label="改善事例">
+              <SectionLabel>Improvement</SectionLabel>
+              <WorkImprovement improvement={work.improvement} />
             </section>
           )}
 
