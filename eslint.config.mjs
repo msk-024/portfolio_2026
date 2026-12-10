@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // ローカル専用の設計資料（.gitignore 済み。改善事例の旧テーマに外部ライブラリを含む）
+    "docs/**",
   ]),
 ]);
 
