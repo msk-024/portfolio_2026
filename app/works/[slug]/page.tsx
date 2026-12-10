@@ -48,7 +48,7 @@ function SectionLabel({ children }: { children: string }) {
 function BodyText({ children }: { children: string }) {
   return (
     <p
-      className="text-[14px] leading-[1.9] tracking-[0.06em]"
+      className="max-w-[46em] text-[14px] leading-[1.9] tracking-[0.06em]"
       style={{ fontFamily: "var(--font-jp)", color: "var(--color-text-soft)" }}
     >
       {children}
@@ -57,7 +57,7 @@ function BodyText({ children }: { children: string }) {
 }
 
 // ── ページ本体 ───────────────────────────────────────────────
-// 全タイプ共通の流れ: Overview → Role → Gallery → Challenge → Solution → Tech/Tools → Links
+// 全タイプ共通の流れ: Overview → Role → Gallery → Challenge → Solution → (Beyond the Brief) → Tech/Tools → Links
 // Gallery の見せ方だけ WorkGallery が work.type に応じて切り替える
 
 export default async function WorkDetailPage({ params }: Props) {
@@ -148,7 +148,7 @@ export default async function WorkDetailPage({ params }: Props) {
               </div>
 
               <p
-                className="text-[14px] md:text-[15px] leading-[1.9] tracking-[0.06em]"
+                className="max-w-[46em] text-[14px] md:text-[15px] leading-[1.9] tracking-[0.06em]"
                 style={{
                   fontFamily: "var(--font-jp)",
                   color: "var(--color-text-soft)",
@@ -244,6 +244,14 @@ export default async function WorkDetailPage({ params }: Props) {
             <section className="mb-10 md:mb-12" aria-label="アプローチ">
               <SectionLabel>Solution</SectionLabel>
               <BodyText>{work.solution}</BodyText>
+            </section>
+          )}
+
+          {/* 独自の工夫（仕様外で自分で判断した部分。ある作品のみ） */}
+          {work.extraEffort && (
+            <section className="mb-10 md:mb-12" aria-label="独自の工夫">
+              <SectionLabel>Beyond the Brief</SectionLabel>
+              <BodyText>{work.extraEffort}</BodyText>
             </section>
           )}
 

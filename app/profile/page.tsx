@@ -14,13 +14,21 @@ const career = [
   "SNS運用ディレクターとして、Instagramの運用を担当",
 ] as const;
 
+/** 受けられる作業を「作業の形」で記載する（実績で説明できるものに限る） */
 const canDo = [
-  "Webサイト・LP制作",
-  "Webアプリ開発",
-  "UI・UX設計",
-  "イラスト・バナー制作",
-  "AI活用",
-  "SNS運用・ディレクション",
+  "デザインカンプ（Figma等）からのコーディング（レスポンシブ対応）",
+  "WordPressのオリジナルテーマ構築（ACFで更新しやすい管理画面づくり）",
+  "既存サイトの改修・改善（課題の分析から修正まで）",
+  "Next.js / React によるWebアプリ開発",
+  "AI（Claude API等）を組み込んだ機能開発・業務効率化",
+  "バナー・チラシ・イラスト制作",
+  "Instagramの運用・ディレクション",
+] as const;
+
+/** 制作で大切にしていること（実績で裏付けられる内容に限る） */
+const principles = [
+  "仕様を正確に読み取り、そのとおりに形にすること",
+  "納品後も更新しやすい作りにすること",
 ] as const;
 
 const skillGroups = [
@@ -50,6 +58,32 @@ const skillGroups = [
   {
     label: "AI",
     items: ["Claude API", "Google Gemini", "Codex"],
+  },
+] as const;
+
+/** 業務委託先が依頼可否を判断するための稼働条件。約束しすぎないよう例外も併記する */
+const workingStyle = [
+  {
+    label: "稼働時間",
+    value: "週15〜20時間（案件に応じて増やすことも可能です）",
+  },
+  {
+    label: "チャット連絡",
+    value:
+      "Slack・Chatwork・LINEなどのテキスト連絡は、平日の日中・夜も随時対応できます。土日も確認していますが、対応できない場合があります",
+  },
+  {
+    label: "打ち合わせ",
+    value:
+      "電話・オンライン（Google Meet / Zoom）は、事前に日程を調整のうえ対応します",
+  },
+  {
+    label: "返信の目安",
+    value: "原則24時間以内（土日祝は翌日以降になる場合があります）",
+  },
+  {
+    label: "使用ツール",
+    value: "Slack / Chatwork / LINE / Google Meet / Zoom / Figma / GitHub",
   },
 ] as const;
 
@@ -147,9 +181,11 @@ export default function ProfilePage() {
                   <br />
                   Web制作・アプリ開発・AI活用で、
                   <br />
-                  「伝える」「使いやすい」「役に立つ」
+                  「伝える」「使いやすい」
                   <br />
-                  ものをつくっています。
+                  「役に立つ」ものを
+                  <br />
+                  つくっています。
                 </p>
                 <div className="flex flex-col gap-3">
                   <a
@@ -225,21 +261,56 @@ export default function ProfilePage() {
               {/* What I can do */}
               <section aria-label="できること">
                 <SectionLabel>What I can do</SectionLabel>
-                <div className="flex flex-wrap gap-2">
+                <ul
+                  role="list"
+                  style={{ borderBottom: "1px solid var(--color-border)" }}
+                >
                   {canDo.map((item) => (
-                    <span
+                    <li
                       key={item}
-                      className="text-[13px] tracking-[0.04em] px-4 py-1.5 rounded-full"
+                      className="py-4 text-[14px] leading-[1.8] tracking-[0.06em]"
                       style={{
                         fontFamily: "var(--font-jp)",
                         color: "var(--color-text)",
-                        border: "1px solid var(--color-border)",
+                        borderTop: "1px solid var(--color-border)",
                       }}
                     >
                       {item}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
+                <p
+                  className="mt-4 text-[13px] leading-[1.9] tracking-[0.06em]"
+                  style={{
+                    fontFamily: "var(--font-jp)",
+                    color: "var(--color-text-soft)",
+                  }}
+                >
+                  上記以外の作業も、ご相談いただければ対応を検討します。
+                </p>
+              </section>
+
+              {/* Principles */}
+              <section aria-label="大切にしていること">
+                <SectionLabel>Principles</SectionLabel>
+                <ul
+                  role="list"
+                  style={{ borderBottom: "1px solid var(--color-border)" }}
+                >
+                  {principles.map((item) => (
+                    <li
+                      key={item}
+                      className="py-4 text-[14px] leading-[1.8] tracking-[0.06em]"
+                      style={{
+                        fontFamily: "var(--font-jp)",
+                        color: "var(--color-text)",
+                        borderTop: "1px solid var(--color-border)",
+                      }}
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </section>
 
               {/* Skills */}
@@ -275,6 +346,39 @@ export default function ProfilePage() {
                     </div>
                   ))}
                 </div>
+              </section>
+
+              {/* Working Style */}
+              <section aria-label="稼働条件・連絡方法">
+                <SectionLabel>Working Style</SectionLabel>
+                <dl style={{ borderBottom: "1px solid var(--color-border)" }}>
+                  {workingStyle.map((row) => (
+                    <div
+                      key={row.label}
+                      className="flex flex-col gap-1 py-4 md:grid md:grid-cols-[120px_1fr] md:gap-5"
+                      style={{ borderTop: "1px solid var(--color-border)" }}
+                    >
+                      <dt
+                        className="text-[12px] leading-[1.8] tracking-[0.06em] md:pt-px"
+                        style={{
+                          fontFamily: "var(--font-jp)",
+                          color: "var(--color-text-soft)",
+                        }}
+                      >
+                        {row.label}
+                      </dt>
+                      <dd
+                        className="text-[14px] leading-[1.8] tracking-[0.06em]"
+                        style={{
+                          fontFamily: "var(--font-jp)",
+                          color: "var(--color-text)",
+                        }}
+                      >
+                        {row.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </section>
 
               {/* Contact */}

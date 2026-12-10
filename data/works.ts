@@ -11,7 +11,7 @@ export const workCategories = [
 
 export type WorkCategoryFilter = (typeof workCategories)[number];
 
-export const works: Work[] = [
+const allWorks: Work[] = [
   {
     id: "nurse-calc",
     slug: "nurse-calc",
@@ -215,17 +215,19 @@ export const works: Work[] = [
     category: "WordPress",
     type: "wordpress",
     description:
-      "全国の自宅用不動産の売買コンサルティングを行う企業のコーポレートサイト（オリジナルテーマ構築）です。",
+      "架空の自宅用不動産売買コンサルティング企業のコーポレートサイト（オリジナルテーマ構築）です。",
     image: "/works/nextrealty/thumb.webp",
     tech: ["WordPress", "PHP", "ACF", "reCAPTCHA", "CSS", "JavaScript"],
     overview:
-      "日本全国のご自宅用不動産の売買コンサルティングを行う「株式会社ネクストリアルティ」のホームページです。不動産を通じてお客様のより良いライフプランを実現するために、ヒアリングから販売会社の斡旋、アフターフォローまでを一貫して支援する——というコンセプトを軸に、WordPress のオリジナルテーマとして構築しました。",
-    role: "オリジナルテーマ構築",
+      "「株式会社ネクストリアルティ」という、日本全国のご自宅用不動産の売買コンサルティングを行う架空の企業のホームページです。不動産を通じてお客様のより良いライフプランを実現するために、ヒアリングから販売会社の斡旋、アフターフォローまでを一貫して支援する——というコンセプトを軸に、WordPress のオリジナルテーマとして構築しました。",
+    role: "オリジナルテーマ構築（卒業課題）",
     period: "2025年11月",
     challenge:
       "不動産という慎重な検討を要する商材で、コンセプトと安心感を伝えつつ、お客様の声などを継続的に更新できるようにすること。",
     solution:
-      "「ヒアリング → 販売会社の斡旋 → アフターフォロー」というコンセプトが伝わる構成にし、「お客様の声」セクションはカスタム投稿として実装してランダムに表示。お問い合わせフォームには reCAPTCHA を導入してスパム対策を行いつつ、バッジは非表示にして規約文をテキストで表示することでデザインを崩さないよう配慮した。ACF でコンテンツを更新しやすいオリジナルテーマとして構築している。",
+      "課題の仕様に沿って、「ヒアリング → 販売会社の斡旋 → アフターフォロー」というコンセプトが伝わる構成にし、「お客様の声」セクションはカスタム投稿として実装してランダムに表示。お問い合わせフォームには reCAPTCHA を導入してスパム対策を行い、ACF でコンテンツを更新しやすいオリジナルテーマとして構築した。",
+    extraEffort:
+      "reCAPTCHA のバッジを非表示にし、代わりに規約文をテキストで表示することで、スパム対策を保ちながらデザインを崩さないようにした。",
     demoUrl: "https://n-farm.holy.jp/last-practical",
     gallery: [
       {
@@ -269,12 +271,14 @@ export const works: Work[] = [
     title: "桜のこもれびキッズランド",
     category: "WordPress",
     type: "wordpress",
+    // 卒業課題3件のうちネクストリアルティのみ掲載するため非表示
+    hidden: true,
     description:
-      "全国展開する保育園運営団体の公式サイト（オリジナルテーマ構築）です。",
+      "全国展開する架空の保育園運営団体の公式サイト（オリジナルテーマ構築）です。",
     image: "/works/sakura-kids/thumb.webp",
     tech: ["WordPress", "PHP", "ACF", "reCAPTCHA", "CSS", "JavaScript"],
     overview:
-      "全国に展開する保育園運営団体「桜のこもれびキッズランド」の公式サイトです。各保育園の詳細ページや「こもれびだより」「お知らせ」を、各園のスタッフ自身が更新・追加できるよう、WordPress のオリジナルテーマとして構築しました。",
+      "「桜のこもれびキッズランド」という、全国に展開する架空の保育園運営団体の公式サイトです。各保育園の詳細ページや「こもれびだより」「お知らせ」を、各園のスタッフ自身が更新・追加できるよう、WordPress のオリジナルテーマとして構築しました。",
     role: "オリジナルテーマ構築",
     period: "2024年6月",
     challenge:
@@ -453,6 +457,8 @@ export const works: Work[] = [
     title: "VALENTINE ROSE",
     category: "WordPress",
     type: "wordpress",
+    // 卒業課題3件のうちネクストリアルティのみ掲載するため非表示
+    hidden: true,
     description:
       "架空の女性専門脱毛サロンチェーンのコーポレートサイト（オリジナルテーマ構築）です。",
     image: "/works/valentine-rose/thumb.webp",
@@ -490,8 +496,7 @@ export const works: Work[] = [
     period: "2025年2月",
     challenge:
       "阿草健吾の作品の魅力を１枚で伝え、個展へ足を運んでいただくこと。",
-    solution:
-      "作品を主役に、他は必要な情報のみをシンプルに配置。",
+    solution: "作品を主役に、他は必要な情報のみをシンプルに配置。",
     gallery: [
       {
         type: "poster",
@@ -523,3 +528,6 @@ export const works: Work[] = [
   //   gallery: [],
   // },
 ];
+
+/** 掲載する作品（hidden の作品を除く）。一覧・詳細ページはこれだけを参照する */
+export const works: Work[] = allWorks.filter((w) => w.hidden !== true);

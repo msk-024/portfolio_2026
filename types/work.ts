@@ -57,11 +57,18 @@ export type Work = {
    * 設定された作品は詳細ページ（/works/[slug]）を生成しない。
    */
   externalUrl?: string;
+  /**
+   * true の作品は一覧・詳細ページのどちらにも出さない（データは残す）。
+   * 提出先に応じて掲載作品を絞るための印で、外せばすぐ元に戻る。
+   */
+  hidden?: boolean;
   // 詳細ページ用フィールド
   overview: string;
   role?: string;
   period?: string;
   challenge?: string;
   solution?: string;
+  /** 指示された仕様の外で、自分で判断して加えた工夫（課題作品などで仕様と区別するため） */
+  extraEffort?: string;
   gallery: GalleryItem[];
 };
