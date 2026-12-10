@@ -31,6 +31,15 @@ const principles = [
   "納品後も更新しやすい作りにすること",
 ] as const;
 
+/** 制作のたびに実際に行っている確認（質問されたら説明できるものに限る） */
+const qualityChecks = [
+  "スマホ・タブレット・PCの各画面幅で表示を確認",
+  "代替テキストや動きを抑える設定など、アクセシビリティに配慮",
+  "お問い合わせフォームのスパム対策（reCAPTCHA など）",
+  "Lighthouse で表示速度を計測し、改善",
+  "TypeScript の型チェック・lint と、依存パッケージの脆弱性確認",
+] as const;
+
 const skillGroups = [
   {
     label: "Frontend",
@@ -138,6 +147,28 @@ function SectionLabel({ children }: { children: string }) {
     >
       {children}
     </p>
+  );
+}
+
+/** 細い線で区切った1行ずつのリスト（What I can do / Principles / Quality Check で共用） */
+function LinedList({ items }: { items: readonly string[] }) {
+  return (
+    // Tailwind の preflight で list-style が消えると Safari VoiceOver がリストと認識しないため role を明示
+    <ul role="list" style={{ borderBottom: "1px solid var(--color-border)" }}>
+      {items.map((item) => (
+        <li
+          key={item}
+          className="py-4 text-[14px] leading-[1.8] tracking-[0.06em]"
+          style={{
+            fontFamily: "var(--font-jp)",
+            color: "var(--color-text)",
+            borderTop: "1px solid var(--color-border)",
+          }}
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -261,24 +292,7 @@ export default function ProfilePage() {
               {/* What I can do */}
               <section aria-label="できること">
                 <SectionLabel>What I can do</SectionLabel>
-                <ul
-                  role="list"
-                  style={{ borderBottom: "1px solid var(--color-border)" }}
-                >
-                  {canDo.map((item) => (
-                    <li
-                      key={item}
-                      className="py-4 text-[14px] leading-[1.8] tracking-[0.06em]"
-                      style={{
-                        fontFamily: "var(--font-jp)",
-                        color: "var(--color-text)",
-                        borderTop: "1px solid var(--color-border)",
-                      }}
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                <LinedList items={canDo} />
                 <p
                   className="mt-4 text-[13px] leading-[1.9] tracking-[0.06em]"
                   style={{
@@ -293,24 +307,13 @@ export default function ProfilePage() {
               {/* Principles */}
               <section aria-label="大切にしていること">
                 <SectionLabel>Principles</SectionLabel>
-                <ul
-                  role="list"
-                  style={{ borderBottom: "1px solid var(--color-border)" }}
-                >
-                  {principles.map((item) => (
-                    <li
-                      key={item}
-                      className="py-4 text-[14px] leading-[1.8] tracking-[0.06em]"
-                      style={{
-                        fontFamily: "var(--font-jp)",
-                        color: "var(--color-text)",
-                        borderTop: "1px solid var(--color-border)",
-                      }}
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                <LinedList items={principles} />
+              </section>
+
+              {/* Quality Check */}
+              <section aria-label="品質チェック">
+                <SectionLabel>Quality Check</SectionLabel>
+                <LinedList items={qualityChecks} />
               </section>
 
               {/* Skills */}
