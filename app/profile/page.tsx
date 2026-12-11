@@ -93,18 +93,14 @@ const skillGroups = [
 /** 業務委託先が依頼可否を判断するための稼働条件。約束しすぎないよう例外も併記する */
 const workingStyle = [
   {
-    label: "稼働時間",
-    value: "週15〜20時間（案件に応じて増やすことも可能です）",
+    label: "打ち合わせ",
+    value:
+      "電話・オンライン（Google Meet / Zoom）は、事前に日程を調整のうえ対応します",
   },
   {
     label: "チャット連絡",
     value:
       "Slack・Chatwork・LINEなどのテキスト連絡は、平日の日中・夜も随時対応できます。土日も確認していますが、対応できない場合があります",
-  },
-  {
-    label: "打ち合わせ",
-    value:
-      "電話・オンライン（Google Meet / Zoom）は、事前に日程を調整のうえ対応します",
   },
   {
     label: "返信の目安",
