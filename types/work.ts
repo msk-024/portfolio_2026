@@ -62,6 +62,12 @@ export type WorkImprovement = {
   method: string;
 };
 
+/** 設計で決めたことと、その理由（ケーススタディ用） */
+export type DesignDecision = {
+  title: string;
+  reason: string;
+};
+
 export type Work = {
   id: string;
   slug: string;
@@ -96,6 +102,8 @@ export type Work = {
   period?: string;
   challenge?: string;
   solution?: string;
+  /** 設計の判断と理由。ある作品だけ詳細ページに Design Decisions 欄を表示する */
+  decisions?: DesignDecision[];
   /** 指示された仕様の外で、自分で判断して加えた工夫（課題作品などで仕様と区別するため） */
   extraEffort?: string;
   /** 公開後に行った改善事例。ある作品だけ詳細ページに Improvement 欄を表示する */

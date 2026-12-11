@@ -58,7 +58,7 @@ function BodyText({ children }: { children: string }) {
 }
 
 // ── ページ本体 ───────────────────────────────────────────────
-// 全タイプ共通の流れ: Overview → Role → Gallery → Challenge → Solution → (Beyond the Brief) → (Improvement) → Tech/Tools → Links
+// 全タイプ共通の流れ: Overview → Role → Gallery → Challenge → Solution → (Design Decisions) → (Beyond the Brief) → (Improvement) → Tech/Tools → Links
 // Gallery の見せ方だけ WorkGallery が work.type に応じて切り替える
 
 export default async function WorkDetailPage({ params }: Props) {
@@ -245,6 +245,46 @@ export default async function WorkDetailPage({ params }: Props) {
             <section className="mb-10 md:mb-12" aria-label="アプローチ">
               <SectionLabel>Solution</SectionLabel>
               <BodyText>{work.solution}</BodyText>
+            </section>
+          )}
+
+          {/* 設計の判断と理由（ケーススタディにした作品のみ） */}
+          {work.decisions && work.decisions.length > 0 && (
+            <section className="mb-10 md:mb-12" aria-label="設計の判断">
+              <SectionLabel>Design Decisions</SectionLabel>
+              {/* Tailwind の preflight で list-style が消えると Safari VoiceOver がリストと認識しないため role を明示 */}
+              <ul
+                role="list"
+                className="max-w-[46em]"
+                style={{ borderBottom: "1px solid var(--color-border)" }}
+              >
+                {work.decisions.map((decision) => (
+                  <li
+                    key={decision.title}
+                    className="py-4"
+                    style={{ borderTop: "1px solid var(--color-border)" }}
+                  >
+                    <p
+                      className="text-[14px] leading-[1.8] tracking-[0.06em] mb-1"
+                      style={{
+                        fontFamily: "var(--font-jp)",
+                        color: "var(--color-text)",
+                      }}
+                    >
+                      {decision.title}
+                    </p>
+                    <p
+                      className="text-[13px] leading-[1.9] tracking-[0.04em]"
+                      style={{
+                        fontFamily: "var(--font-jp)",
+                        color: "var(--color-text-soft)",
+                      }}
+                    >
+                      {decision.reason}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
 
