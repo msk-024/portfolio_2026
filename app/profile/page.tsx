@@ -99,6 +99,32 @@ const workingStyle = [
   },
 ] as const;
 
+/** ご依頼から納品までの進め方（実際に行っている工程だけを書く） */
+const workflow = [
+  {
+    title: "目的・要件の確認",
+    detail: "制作の背景、目的、ターゲット、求める成果を確認します",
+  },
+  {
+    title: "設計・提案",
+    detail: "不明点や懸念を整理し、自分なりの案を添えてご相談します",
+  },
+  {
+    title: "制作・実装",
+    detail:
+      "合意した内容に沿って制作し、途中で気になる点が出たら早めにご相談します",
+  },
+  {
+    title: "品質チェック",
+    detail:
+      "表示・動作・コード・導線を、Quality Check の項目に沿って確認します",
+  },
+  {
+    title: "納品・共有",
+    detail: "確認していただきたい点や変更点を整理して、お渡しします",
+  },
+] as const;
+
 const CONTACT_EMAIL = "mo990.moch1@gmail.com";
 
 /**
@@ -385,6 +411,63 @@ export default function ProfilePage() {
                     </div>
                   ))}
                 </dl>
+              </section>
+
+              {/* Workflow */}
+              <section aria-label="ご依頼から納品までの流れ">
+                <SectionLabel>Workflow</SectionLabel>
+                <ol
+                  role="list"
+                  style={{ borderBottom: "1px solid var(--color-border)" }}
+                >
+                  {workflow.map((step, i) => (
+                    <li
+                      key={step.title}
+                      className="flex gap-5 py-4"
+                      style={{ borderTop: "1px solid var(--color-border)" }}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="text-[11px] pt-0.5 shrink-0 tabular-nums"
+                        style={{
+                          fontFamily: "var(--font-display)",
+                          color: "var(--color-text-soft)",
+                        }}
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <div>
+                        <p
+                          className="text-[14px] leading-[1.8] tracking-[0.06em]"
+                          style={{
+                            fontFamily: "var(--font-jp)",
+                            color: "var(--color-text)",
+                          }}
+                        >
+                          {step.title}
+                        </p>
+                        <p
+                          className="text-[13px] leading-[1.8] tracking-[0.04em]"
+                          style={{
+                            fontFamily: "var(--font-jp)",
+                            color: "var(--color-text-soft)",
+                          }}
+                        >
+                          {step.detail}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <p
+                  className="mt-4 text-[13px] leading-[1.9] tracking-[0.06em]"
+                  style={{
+                    fontFamily: "var(--font-jp)",
+                    color: "var(--color-text-soft)",
+                  }}
+                >
+                  すべての工程で、進捗と懸念点を共有します。
+                </p>
               </section>
 
               {/* Contact */}
