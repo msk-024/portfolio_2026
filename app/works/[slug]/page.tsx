@@ -32,17 +32,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 // ── 共通ヘルパー ────────────────────────────────────────────
 
-function SectionLabel({ children }: { children: string }) {
+/** セクション見出し。英語を主にし、日本語を横に小さく添える（プロフィールの SectionHeading と同じ見た目） */
+function SectionLabel({ en, ja }: { en: string; ja: string }) {
   return (
-    <p
-      className="text-[11px] tracking-[4px] uppercase mb-4"
-      style={{
-        fontFamily: "var(--font-display)",
-        color: "var(--color-text-soft)",
-      }}
-    >
-      {children}
-    </p>
+    <h2 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-5">
+      <span
+        className="text-[17px] md:text-[19px] tracking-[3px] uppercase"
+        style={{
+          fontFamily: "var(--font-display)",
+          color: "var(--color-text)",
+        }}
+      >
+        {en}
+      </span>
+      <span
+        className="text-[11px] tracking-[0.08em]"
+        style={{
+          fontFamily: "var(--font-jp)",
+          color: "var(--color-text-soft)",
+        }}
+      >
+        {ja}
+      </span>
+    </h2>
   );
 }
 
@@ -69,7 +81,9 @@ export default async function WorkDetailPage({ params }: Props) {
 
   const isGallery = work.type === "design" || work.type === "illustration";
   const isWordpress = work.type === "wordpress";
-  const techLabel = isGallery ? "Tools" : "Tech Stack";
+  const techLabel = isGallery
+    ? { en: "Tools", ja: "使用ツール" }
+    : { en: "Tech Stack", ja: "使用技術" };
 
   return (
     <>
@@ -219,7 +233,7 @@ export default async function WorkDetailPage({ params }: Props) {
           {/* 担当範囲 */}
           {work.role && (
             <section className="mb-10 md:mb-12" aria-label="担当範囲">
-              <SectionLabel>Role</SectionLabel>
+              <SectionLabel en="Role" ja="担当範囲" />
               <BodyText>{work.role}</BodyText>
             </section>
           )}
@@ -227,7 +241,7 @@ export default async function WorkDetailPage({ params }: Props) {
           {/* ギャラリー */}
           {work.gallery.length > 0 && (
             <section className="mb-12 md:mb-16" aria-label="ギャラリー">
-              <SectionLabel>Gallery</SectionLabel>
+              <SectionLabel en="Gallery" ja="ギャラリー" />
               <WorkGallery work={work} />
             </section>
           )}
@@ -235,7 +249,7 @@ export default async function WorkDetailPage({ params }: Props) {
           {/* 課題 */}
           {work.challenge && (
             <section className="mb-10 md:mb-12" aria-label="課題">
-              <SectionLabel>Challenge</SectionLabel>
+              <SectionLabel en="Challenge" ja="課題" />
               <BodyText>{work.challenge}</BodyText>
             </section>
           )}
@@ -243,7 +257,7 @@ export default async function WorkDetailPage({ params }: Props) {
           {/* アプローチ */}
           {work.solution && (
             <section className="mb-10 md:mb-12" aria-label="アプローチ">
-              <SectionLabel>Solution</SectionLabel>
+              <SectionLabel en="Solution" ja="解決策" />
               <BodyText>{work.solution}</BodyText>
             </section>
           )}
@@ -251,7 +265,7 @@ export default async function WorkDetailPage({ params }: Props) {
           {/* 設計の判断と理由（ケーススタディにした作品のみ） */}
           {work.decisions && work.decisions.length > 0 && (
             <section className="mb-10 md:mb-12" aria-label="設計の判断">
-              <SectionLabel>Design Decisions</SectionLabel>
+              <SectionLabel en="Design Decisions" ja="設計の判断" />
               {/* Tailwind の preflight で list-style が消えると Safari VoiceOver がリストと認識しないため role を明示 */}
               <ul
                 role="list"
@@ -264,15 +278,15 @@ export default async function WorkDetailPage({ params }: Props) {
                     className="py-4"
                     style={{ borderTop: "1px solid var(--color-border)" }}
                   >
-                    <p
-                      className="text-[14px] leading-[1.8] tracking-[0.06em] mb-1"
+                    <h3
+                      className="text-[15px] leading-[1.8] tracking-[0.06em] font-medium mb-1"
                       style={{
                         fontFamily: "var(--font-jp)",
                         color: "var(--color-text)",
                       }}
                     >
                       {decision.title}
-                    </p>
+                    </h3>
                     <p
                       className="text-[13px] leading-[1.9] tracking-[0.04em]"
                       style={{
@@ -291,7 +305,7 @@ export default async function WorkDetailPage({ params }: Props) {
           {/* 独自の工夫（仕様外で自分で判断した部分。ある作品のみ） */}
           {work.extraEffort && (
             <section className="mb-10 md:mb-12" aria-label="独自の工夫">
-              <SectionLabel>Beyond the Brief</SectionLabel>
+              <SectionLabel en="Beyond the Brief" ja="独自の工夫" />
               <BodyText>{work.extraEffort}</BodyText>
             </section>
           )}
@@ -299,7 +313,7 @@ export default async function WorkDetailPage({ params }: Props) {
           {/* 改善事例（公開後に測って直した作品のみ） */}
           {work.improvement && (
             <section className="mb-12 md:mb-16" aria-label="改善事例">
-              <SectionLabel>Improvement</SectionLabel>
+              <SectionLabel en="Improvement" ja="改善事例" />
               <WorkImprovement improvement={work.improvement} />
             </section>
           )}
@@ -313,7 +327,7 @@ export default async function WorkDetailPage({ params }: Props) {
             }}
             aria-label="技術スタック"
           >
-            <SectionLabel>{techLabel}</SectionLabel>
+            <SectionLabel en={techLabel.en} ja={techLabel.ja} />
             <div className="flex flex-wrap gap-2">
               {work.tech.map((tag) => (
                 <span

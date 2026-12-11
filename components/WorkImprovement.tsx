@@ -10,12 +10,12 @@ const borderStyle = "1px solid var(--color-border)";
 
 function BlockLabel({ children }: { children: string }) {
   return (
-    <p
+    <h3
       className="text-[12px] tracking-[0.08em] mb-2"
       style={{ fontFamily: "var(--font-jp)", color: "var(--color-text)" }}
     >
       {children}
-    </p>
+    </h3>
   );
 }
 
