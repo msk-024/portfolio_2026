@@ -24,7 +24,7 @@ const canDo = [
   {
     area: "Webアプリ開発",
     detail:
-      "Next.js / React による企画から実装まで、AI（Claude API 等）を組み込んだ機能開発",
+      "Next.js / React による企画から実装まで、AI（Claude code 等）を組み込んだ機能開発",
   },
   {
     area: "分析・改善提案",
@@ -86,7 +86,7 @@ const skillGroups = [
   },
   {
     label: "AI",
-    items: ["Claude API", "Google Gemini", "Codex"],
+    items: ["Claude code", "Google Gemini", "Codex"],
   },
 ] as const;
 
