@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import NavBar from "@/components/NavBar";
+import SectionHeading from "@/components/SectionHeading";
 
 export const metadata: Metadata = {
   title: "Profile | Misaki Mochizuki",
@@ -206,31 +207,6 @@ const CONTACT_MAILTO =
  * 右カラムの各欄の見出し。英語を大きく、日本語を横に小さく添える。
  * 欄の切れ目がひと目で分かるよう、本文より一段強いタイポグラフィにする（色は足さない）。
  */
-function SectionHeading({ en, ja }: { en: string; ja: string }) {
-  return (
-    <h2 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-6">
-      <span
-        className="text-[17px] md:text-[19px] tracking-[3px] uppercase"
-        style={{
-          fontFamily: "var(--font-display)",
-          color: "var(--color-text)",
-        }}
-      >
-        {en}
-      </span>
-      <span
-        className="text-[11px] tracking-[0.08em]"
-        style={{
-          fontFamily: "var(--font-jp)",
-          color: "var(--color-text-soft)",
-        }}
-      >
-        {ja}
-      </span>
-    </h2>
-  );
-}
-
 /** 細い線で区切った1行ずつのリスト（Principles / Quality Check で共用） */
 /** 見出し＋説明の2段で並べる線区切りリスト（What I can do / AI Practice で共用） */
 function DetailList({
@@ -377,8 +353,8 @@ export default function ProfilePage() {
             {/* ─── 右: コンテンツ ────────────────── */}
             <div className="flex flex-col gap-16">
               {/* Career */}
-              <section aria-label="経歴">
-                <SectionHeading en="Career" ja="経歴" />
+              <section aria-labelledby="heading-career">
+                <SectionHeading id="heading-career" en="Career" ja="経歴" />
                 <div role="list">
                   {career.map((item, i) => (
                     <div
@@ -415,8 +391,8 @@ export default function ProfilePage() {
               </section>
 
               {/* What I can do */}
-              <section aria-label="できること">
-                <SectionHeading en="What I can do" ja="対応できる業務" />
+              <section aria-labelledby="heading-what-i-can-do">
+                <SectionHeading id="heading-what-i-can-do" en="What I can do" ja="対応できる業務" />
                 <DetailList items={canDo} />
                 <p
                   className="mt-4 text-[13px] leading-[1.9] tracking-[0.06em]"
@@ -432,14 +408,14 @@ export default function ProfilePage() {
               </section>
 
               {/* AI Practice */}
-              <section aria-label="AIの活用事例">
-                <SectionHeading en="AI Practice" ja="AIの活用事例" />
+              <section aria-labelledby="heading-ai-practice">
+                <SectionHeading id="heading-ai-practice" en="AI Practice" ja="AIの活用事例" />
                 <DetailList items={aiPractice} />
               </section>
 
               {/* Principles */}
-              <section aria-label="大切にしていること">
-                <SectionHeading en="Principles" ja="大切にしていること" />
+              <section aria-labelledby="heading-principles">
+                <SectionHeading id="heading-principles" en="Principles" ja="大切にしていること" />
                 <p
                   className="mb-4 text-[14px] leading-[1.9] tracking-[0.06em]"
                   style={{
@@ -453,14 +429,14 @@ export default function ProfilePage() {
               </section>
 
               {/* Quality Check */}
-              <section aria-label="品質チェック">
-                <SectionHeading en="Quality Check" ja="品質チェック" />
+              <section aria-labelledby="heading-quality-check">
+                <SectionHeading id="heading-quality-check" en="Quality Check" ja="品質チェック" />
                 <LinedList items={qualityChecks} />
               </section>
 
               {/* Skills */}
-              <section aria-label="スキル">
-                <SectionHeading en="Skills" ja="スキル" />
+              <section aria-labelledby="heading-skills">
+                <SectionHeading id="heading-skills" en="Skills" ja="スキル" />
                 <div className="flex flex-col gap-6">
                   {skillGroups.map((group) => (
                     <div key={group.label}>
@@ -494,8 +470,8 @@ export default function ProfilePage() {
               </section>
 
               {/* Working Style */}
-              <section aria-label="稼働条件・連絡方法">
-                <SectionHeading en="Working Style" ja="稼働条件・連絡方法" />
+              <section aria-labelledby="heading-working-style">
+                <SectionHeading id="heading-working-style" en="Working Style" ja="稼働条件・連絡方法" />
                 <dl style={{ borderBottom: "1px solid var(--color-border)" }}>
                   {workingStyle.map((row) => (
                     <div
@@ -527,8 +503,8 @@ export default function ProfilePage() {
               </section>
 
               {/* Workflow */}
-              <section aria-label="ご依頼から納品までの流れ">
-                <SectionHeading en="Workflow" ja="ご依頼から納品までの流れ" />
+              <section aria-labelledby="heading-workflow">
+                <SectionHeading id="heading-workflow" en="Workflow" ja="ご依頼から納品までの流れ" />
                 <ol
                   role="list"
                   style={{ borderBottom: "1px solid var(--color-border)" }}
@@ -584,8 +560,8 @@ export default function ProfilePage() {
               </section>
 
               {/* Contact */}
-              <section id="contact" aria-label="お問い合わせ">
-                <SectionHeading en="Contact" ja="お問い合わせ" />
+              <section id="contact" aria-labelledby="heading-contact">
+                <SectionHeading id="heading-contact" en="Contact" ja="お問い合わせ" />
                 <p
                   className="text-[14px] leading-[1.9] tracking-[0.06em] mb-8"
                   style={{

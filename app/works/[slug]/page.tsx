@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import GridBackground from "@/components/GridBackground";
 import NavBar from "@/components/NavBar";
+import SectionHeading from "@/components/SectionHeading";
 import WorkGallery from "@/components/WorkGallery";
 import WorkImprovement from "@/components/WorkImprovement";
 import { works } from "@/data/works";
@@ -31,32 +32,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // ── 共通ヘルパー ────────────────────────────────────────────
-
-/** セクション見出し。英語を主にし、日本語を横に小さく添える（プロフィールの SectionHeading と同じ見た目） */
-function SectionLabel({ en, ja }: { en: string; ja: string }) {
-  return (
-    <h2 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-5">
-      <span
-        className="text-[17px] md:text-[19px] tracking-[3px] uppercase"
-        style={{
-          fontFamily: "var(--font-display)",
-          color: "var(--color-text)",
-        }}
-      >
-        {en}
-      </span>
-      <span
-        className="text-[11px] tracking-[0.08em]"
-        style={{
-          fontFamily: "var(--font-jp)",
-          color: "var(--color-text-soft)",
-        }}
-      >
-        {ja}
-      </span>
-    </h2>
-  );
-}
 
 function BodyText({ children }: { children: string }) {
   return (
@@ -232,40 +207,40 @@ export default async function WorkDetailPage({ params }: Props) {
         <div className="px-4 md:px-6 max-w-300 mx-auto">
           {/* 担当範囲 */}
           {work.role && (
-            <section className="mb-10 md:mb-12" aria-label="担当範囲">
-              <SectionLabel en="Role" ja="担当範囲" />
+            <section className="mb-10 md:mb-12" aria-labelledby="heading-role">
+              <SectionHeading id="heading-role" en="Role" ja="担当範囲" className="mb-5" />
               <BodyText>{work.role}</BodyText>
             </section>
           )}
 
           {/* ギャラリー */}
           {work.gallery.length > 0 && (
-            <section className="mb-12 md:mb-16" aria-label="ギャラリー">
-              <SectionLabel en="Gallery" ja="ギャラリー" />
+            <section className="mb-12 md:mb-16" aria-labelledby="heading-gallery">
+              <SectionHeading id="heading-gallery" en="Gallery" ja="ギャラリー" className="mb-5" />
               <WorkGallery work={work} />
             </section>
           )}
 
           {/* 課題 */}
           {work.challenge && (
-            <section className="mb-10 md:mb-12" aria-label="課題">
-              <SectionLabel en="Challenge" ja="課題" />
+            <section className="mb-10 md:mb-12" aria-labelledby="heading-challenge">
+              <SectionHeading id="heading-challenge" en="Challenge" ja="課題" className="mb-5" />
               <BodyText>{work.challenge}</BodyText>
             </section>
           )}
 
           {/* アプローチ */}
           {work.solution && (
-            <section className="mb-10 md:mb-12" aria-label="アプローチ">
-              <SectionLabel en="Solution" ja="解決策" />
+            <section className="mb-10 md:mb-12" aria-labelledby="heading-solution">
+              <SectionHeading id="heading-solution" en="Solution" ja="解決策" className="mb-5" />
               <BodyText>{work.solution}</BodyText>
             </section>
           )}
 
           {/* 設計の判断と理由（ケーススタディにした作品のみ） */}
           {work.decisions && work.decisions.length > 0 && (
-            <section className="mb-10 md:mb-12" aria-label="設計の判断">
-              <SectionLabel en="Design Decisions" ja="設計の判断" />
+            <section className="mb-10 md:mb-12" aria-labelledby="heading-design-decisions">
+              <SectionHeading id="heading-design-decisions" en="Design Decisions" ja="設計の判断" className="mb-5" />
               {/* Tailwind の preflight で list-style が消えると Safari VoiceOver がリストと認識しないため role を明示 */}
               <ul
                 role="list"
@@ -304,16 +279,16 @@ export default async function WorkDetailPage({ params }: Props) {
 
           {/* 独自の工夫（仕様外で自分で判断した部分。ある作品のみ） */}
           {work.extraEffort && (
-            <section className="mb-10 md:mb-12" aria-label="独自の工夫">
-              <SectionLabel en="Beyond the Brief" ja="独自の工夫" />
+            <section className="mb-10 md:mb-12" aria-labelledby="heading-beyond-the-brief">
+              <SectionHeading id="heading-beyond-the-brief" en="Beyond the Brief" ja="独自の工夫" className="mb-5" />
               <BodyText>{work.extraEffort}</BodyText>
             </section>
           )}
 
           {/* 改善事例（公開後に測って直した作品のみ） */}
           {work.improvement && (
-            <section className="mb-12 md:mb-16" aria-label="改善事例">
-              <SectionLabel en="Improvement" ja="改善事例" />
+            <section className="mb-12 md:mb-16" aria-labelledby="heading-improvement">
+              <SectionHeading id="heading-improvement" en="Improvement" ja="改善事例" className="mb-5" />
               <WorkImprovement improvement={work.improvement} />
             </section>
           )}
@@ -325,9 +300,14 @@ export default async function WorkDetailPage({ params }: Props) {
               borderTop: "1px solid var(--color-border)",
               paddingTop: "32px",
             }}
-            aria-label="技術スタック"
+            aria-labelledby="heading-tech"
           >
-            <SectionLabel en={techLabel.en} ja={techLabel.ja} />
+            <SectionHeading
+              id="heading-tech"
+              en={techLabel.en}
+              ja={techLabel.ja}
+              className="mb-5"
+            />
             <div className="flex flex-wrap gap-2">
               {work.tech.map((tag) => (
                 <span
