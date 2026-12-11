@@ -57,7 +57,6 @@ const qualityChecks = [
   "スマホ・タブレット・PCの各画面幅で表示を確認",
   "代替テキストや動きを抑える設定など、アクセシビリティに配慮",
   "お問い合わせフォームのスパム対策（reCAPTCHA など）",
-  "Lighthouse で表示速度を計測し、改善",
   "TypeScript の型チェック・lint と、依存パッケージの脆弱性確認",
 ] as const;
 
@@ -183,17 +182,32 @@ const CONTACT_MAILTO =
     ),
   )}`;
 
-function SectionLabel({ children }: { children: string }) {
+/**
+ * 右カラムの各欄の見出し。英語を大きく、日本語を横に小さく添える。
+ * 欄の切れ目がひと目で分かるよう、本文より一段強いタイポグラフィにする（色は足さない）。
+ */
+function SectionHeading({ en, ja }: { en: string; ja: string }) {
   return (
-    <p
-      className="text-[11px] tracking-[4px] uppercase mb-6"
-      style={{
-        fontFamily: "var(--font-display)",
-        color: "var(--color-text-soft)",
-      }}
-    >
-      {children}
-    </p>
+    <h2 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-6">
+      <span
+        className="text-[17px] md:text-[19px] tracking-[3px] uppercase"
+        style={{
+          fontFamily: "var(--font-display)",
+          color: "var(--color-text)",
+        }}
+      >
+        {en}
+      </span>
+      <span
+        className="text-[11px] tracking-[0.08em]"
+        style={{
+          fontFamily: "var(--font-jp)",
+          color: "var(--color-text-soft)",
+        }}
+      >
+        {ja}
+      </span>
+    </h2>
   );
 }
 
@@ -229,7 +243,15 @@ export default function ProfilePage() {
             {/* ─── 左: プロフィール概要 ───────────── */}
             <aside className="mb-14 md:mb-0">
               <div className="md:sticky md:top-24">
-                <SectionLabel>Profile</SectionLabel>
+                <p
+                  className="text-[11px] tracking-[4px] uppercase mb-6"
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    color: "var(--color-text-soft)",
+                  }}
+                >
+                  Profile
+                </p>
                 <h1
                   className="text-[24px] leading-[1.3] tracking-[0.02em] mb-1"
                   style={{
@@ -300,7 +322,7 @@ export default function ProfilePage() {
             <div className="flex flex-col gap-16">
               {/* Career */}
               <section aria-label="経歴">
-                <SectionLabel>Career</SectionLabel>
+                <SectionHeading en="Career" ja="経歴" />
                 <div role="list">
                   {career.map((item, i) => (
                     <div
@@ -338,7 +360,7 @@ export default function ProfilePage() {
 
               {/* What I can do */}
               <section aria-label="できること">
-                <SectionLabel>What I can do</SectionLabel>
+                <SectionHeading en="What I can do" ja="対応できる業務" />
                 <ul
                   role="list"
                   style={{ borderBottom: "1px solid var(--color-border)" }}
@@ -385,19 +407,28 @@ export default function ProfilePage() {
 
               {/* Principles */}
               <section aria-label="大切にしていること">
-                <SectionLabel>Principles</SectionLabel>
+                <SectionHeading en="Principles" ja="大切にしていること" />
+                <p
+                  className="mb-4 text-[14px] leading-[1.9] tracking-[0.06em]"
+                  style={{
+                    fontFamily: "var(--font-jp)",
+                    color: "var(--color-text-soft)",
+                  }}
+                >
+                  制作では、次のことを意識しています。
+                </p>
                 <LinedList items={principles} />
               </section>
 
               {/* Quality Check */}
               <section aria-label="品質チェック">
-                <SectionLabel>Quality Check</SectionLabel>
+                <SectionHeading en="Quality Check" ja="品質チェック" />
                 <LinedList items={qualityChecks} />
               </section>
 
               {/* Skills */}
               <section aria-label="スキル">
-                <SectionLabel>Skills</SectionLabel>
+                <SectionHeading en="Skills" ja="スキル" />
                 <div className="flex flex-col gap-6">
                   {skillGroups.map((group) => (
                     <div key={group.label}>
@@ -432,7 +463,7 @@ export default function ProfilePage() {
 
               {/* Working Style */}
               <section aria-label="稼働条件・連絡方法">
-                <SectionLabel>Working Style</SectionLabel>
+                <SectionHeading en="Working Style" ja="稼働条件・連絡方法" />
                 <dl style={{ borderBottom: "1px solid var(--color-border)" }}>
                   {workingStyle.map((row) => (
                     <div
@@ -465,7 +496,7 @@ export default function ProfilePage() {
 
               {/* Workflow */}
               <section aria-label="ご依頼から納品までの流れ">
-                <SectionLabel>Workflow</SectionLabel>
+                <SectionHeading en="Workflow" ja="ご依頼から納品までの流れ" />
                 <ol
                   role="list"
                   style={{ borderBottom: "1px solid var(--color-border)" }}
@@ -522,7 +553,7 @@ export default function ProfilePage() {
 
               {/* Contact */}
               <section id="contact" aria-label="お問い合わせ">
-                <SectionLabel>Contact</SectionLabel>
+                <SectionHeading en="Contact" ja="お問い合わせ" />
                 <p
                   className="text-[14px] leading-[1.9] tracking-[0.06em] mb-8"
                   style={{
