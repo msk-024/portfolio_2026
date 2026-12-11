@@ -17,30 +17,54 @@ const career = [
 /** 対応できる業務を発注の単位（6領域）で記載する（実績で説明できる作業に限る） */
 const canDo = [
   {
-    area: "Web制作",
+    label: "Web制作",
     detail:
       "デザインカンプからのコーディング（レスポンシブ対応）、WordPress のオリジナルテーマ構築、既存サイトの改修",
   },
   {
-    area: "Webアプリ開発",
+    label: "Webアプリ開発",
     detail:
       "Next.js / React による企画から実装まで、AI（Claude code 等）を組み込んだ機能開発",
   },
   {
-    area: "分析・改善提案",
+    label: "分析・改善提案",
     detail: "Lighthouse による計測と原因の分析、表示速度や UI/UX の改善提案",
   },
   {
-    area: "AI活用・業務改善",
+    label: "AI活用・業務改善",
     detail: "プロンプト設計、AIを活用した業務の仕組みづくりと効率化",
   },
   {
-    area: "SNS運用",
+    label: "SNS運用",
     detail: "Instagram の運用・ディレクション、コンテンツ企画・台本作成",
   },
   {
-    area: "クリエイティブ制作",
+    label: "クリエイティブ制作",
     detail: "バナー・チラシ・イラスト制作、資料デザイン",
+  },
+] as const;
+
+/** AIの活用事例（実際に運用しているものに限る。職場・クライアントの情報は書かない） */
+const aiPractice = [
+  {
+    label: "AIと開発する仕組み",
+    detail:
+      "AIに任せると、確認が抜けたり、自分で説明できないコードが増えたりします。そこで、作業ルール・完了の基準・作業記録を文書にして Claude Code に守らせています。ライブラリの追加や秘密情報の扱いは、自分で判断します。このポートフォリオの改修も、この仕組みで進めました。",
+  },
+  {
+    label: "AIによるタスク管理",
+    detail:
+      "複数の案件で、確認や連絡が済んだかどうかを追いきれないことに困っていました。AI（Claude、Grok のボット）に未完了のタスクを洗い出してもらう仕組みを作り、やり残しを一覧で見られるようにしました。",
+  },
+  {
+    label: "資料のたたき台づくり",
+    detail:
+      "クライアントへの提供資料やまとめ資料は、AIにたたき台を作ってもらい、Canva で構成とデザインを整えて仕上げています。",
+  },
+  {
+    label: "本業での調べもの・振り返り（産業看護）",
+    detail:
+      "Gemini の Gem で用途別の相談相手を作り、自分の対応を振り返るための論文探し、健診でいただく質問の分類と集計、法令や基準の改正の確認に使っています。個人が特定できる情報は入れず、状況を一般化して相談します。判断は AI に任せず、論文の原文や公的機関の情報で確かめます。",
   },
 ] as const;
 
@@ -208,6 +232,42 @@ function SectionHeading({ en, ja }: { en: string; ja: string }) {
 }
 
 /** 細い線で区切った1行ずつのリスト（Principles / Quality Check で共用） */
+/** 見出し＋説明の2段で並べる線区切りリスト（What I can do / AI Practice で共用） */
+function DetailList({
+  items,
+}: {
+  items: readonly { label: string; detail: string }[];
+}) {
+  return (
+    // Tailwind の preflight で list-style が消えると Safari VoiceOver がリストと認識しないため role を明示
+    <ul role="list" style={{ borderBottom: "1px solid var(--color-border)" }}>
+      {items.map((item) => (
+        <li
+          key={item.label}
+          className="py-4"
+          style={{ borderTop: "1px solid var(--color-border)" }}
+        >
+          <p
+            className="text-[14px] leading-[1.8] tracking-[0.06em]"
+            style={{ fontFamily: "var(--font-jp)", color: "var(--color-text)" }}
+          >
+            {item.label}
+          </p>
+          <p
+            className="text-[13px] leading-[1.8] tracking-[0.04em]"
+            style={{
+              fontFamily: "var(--font-jp)",
+              color: "var(--color-text-soft)",
+            }}
+          >
+            {item.detail}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function LinedList({ items }: { items: readonly string[] }) {
   return (
     // Tailwind の preflight で list-style が消えると Safari VoiceOver がリストと認識しないため role を明示
@@ -357,37 +417,7 @@ export default function ProfilePage() {
               {/* What I can do */}
               <section aria-label="できること">
                 <SectionHeading en="What I can do" ja="対応できる業務" />
-                <ul
-                  role="list"
-                  style={{ borderBottom: "1px solid var(--color-border)" }}
-                >
-                  {canDo.map((item) => (
-                    <li
-                      key={item.area}
-                      className="py-4"
-                      style={{ borderTop: "1px solid var(--color-border)" }}
-                    >
-                      <p
-                        className="text-[14px] leading-[1.8] tracking-[0.06em]"
-                        style={{
-                          fontFamily: "var(--font-jp)",
-                          color: "var(--color-text)",
-                        }}
-                      >
-                        {item.area}
-                      </p>
-                      <p
-                        className="text-[13px] leading-[1.8] tracking-[0.04em]"
-                        style={{
-                          fontFamily: "var(--font-jp)",
-                          color: "var(--color-text-soft)",
-                        }}
-                      >
-                        {item.detail}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
+                <DetailList items={canDo} />
                 <p
                   className="mt-4 text-[13px] leading-[1.9] tracking-[0.06em]"
                   style={{
@@ -399,6 +429,12 @@ export default function ProfilePage() {
                   <br />
                   上記以外の作業も、ご相談いただければ対応を検討します。
                 </p>
+              </section>
+
+              {/* AI Practice */}
+              <section aria-label="AIの活用事例">
+                <SectionHeading en="AI Practice" ja="AIの活用事例" />
+                <DetailList items={aiPractice} />
               </section>
 
               {/* Principles */}
