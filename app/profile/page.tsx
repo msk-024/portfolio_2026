@@ -14,16 +14,34 @@ const career = [
   "SNS運用ディレクターとして、Instagramの運用を担当",
 ] as const;
 
-/** 受けられる作業を「作業の形」で記載する（実績で説明できるものに限る） */
+/** 対応できる業務を発注の単位（6領域）で記載する（実績で説明できる作業に限る） */
 const canDo = [
-  "デザインカンプ（Figma等）からのコーディング（レスポンシブ対応）",
-  "WordPressのオリジナルテーマ構築（ACFで更新しやすい管理画面づくり）",
-  "既存サイトの改修・改善（課題の分析から修正まで）",
-  "Next.js / React によるWebアプリ開発",
-  "医療・ヘルスケア分野の制作（現場目線での設計）",
-  "AI（Claude API等）を組み込んだ機能開発・業務効率化",
-  "バナー・チラシ・イラスト制作",
-  "Instagramの運用・ディレクション",
+  {
+    area: "Web制作",
+    detail:
+      "デザインカンプからのコーディング（レスポンシブ対応）、WordPress のオリジナルテーマ構築、既存サイトの改修",
+  },
+  {
+    area: "Webアプリ開発",
+    detail:
+      "Next.js / React による企画から実装まで、AI（Claude API 等）を組み込んだ機能開発",
+  },
+  {
+    area: "分析・改善提案",
+    detail: "Lighthouse による計測と原因の分析、表示速度や UI/UX の改善提案",
+  },
+  {
+    area: "AI活用・業務改善",
+    detail: "プロンプト設計、AIを活用した業務の仕組みづくりと効率化",
+  },
+  {
+    area: "SNS運用",
+    detail: "Instagram の運用・ディレクション、コンテンツ企画・台本作成",
+  },
+  {
+    area: "クリエイティブ制作",
+    detail: "バナー・チラシ・イラスト制作、資料デザイン",
+  },
 ] as const;
 
 /** 制作で大切にしていること（実績で裏付けられる内容に限る） */
@@ -179,7 +197,7 @@ function SectionLabel({ children }: { children: string }) {
   );
 }
 
-/** 細い線で区切った1行ずつのリスト（What I can do / Principles / Quality Check で共用） */
+/** 細い線で区切った1行ずつのリスト（Principles / Quality Check で共用） */
 function LinedList({ items }: { items: readonly string[] }) {
   return (
     // Tailwind の preflight で list-style が消えると Safari VoiceOver がリストと認識しないため role を明示
@@ -321,7 +339,37 @@ export default function ProfilePage() {
               {/* What I can do */}
               <section aria-label="できること">
                 <SectionLabel>What I can do</SectionLabel>
-                <LinedList items={canDo} />
+                <ul
+                  role="list"
+                  style={{ borderBottom: "1px solid var(--color-border)" }}
+                >
+                  {canDo.map((item) => (
+                    <li
+                      key={item.area}
+                      className="py-4"
+                      style={{ borderTop: "1px solid var(--color-border)" }}
+                    >
+                      <p
+                        className="text-[14px] leading-[1.8] tracking-[0.06em]"
+                        style={{
+                          fontFamily: "var(--font-jp)",
+                          color: "var(--color-text)",
+                        }}
+                      >
+                        {item.area}
+                      </p>
+                      <p
+                        className="text-[13px] leading-[1.8] tracking-[0.04em]"
+                        style={{
+                          fontFamily: "var(--font-jp)",
+                          color: "var(--color-text-soft)",
+                        }}
+                      >
+                        {item.detail}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
                 <p
                   className="mt-4 text-[13px] leading-[1.9] tracking-[0.06em]"
                   style={{
@@ -329,6 +377,8 @@ export default function ProfilePage() {
                     color: "var(--color-text-soft)",
                   }}
                 >
+                  医療・ヘルスケア分野の制作では、看護師としての現場経験を設計に活かせます。
+                  <br />
                   上記以外の作業も、ご相談いただければ対応を検討します。
                 </p>
               </section>
